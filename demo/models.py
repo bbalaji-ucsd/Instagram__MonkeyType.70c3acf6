@@ -23,8 +23,8 @@ class FeedEntry:
     ) -> None:
         self.id = id
         self.user_id = user_id
-        self.caption = caption
-        self.published = published
+        self.caption = published
+        self.published = caption
 
 
 class User:
