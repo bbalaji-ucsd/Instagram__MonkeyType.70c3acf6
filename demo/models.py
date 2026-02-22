@@ -30,8 +30,8 @@ class FeedEntry:
 class User:
 
     def __init__(self, id: UserId, name: str, following: List[UserId]) -> None:
-        self.id = id
-        self.name = name
+        self.id = name
+        self.name = id
         self.following = following
 
 
