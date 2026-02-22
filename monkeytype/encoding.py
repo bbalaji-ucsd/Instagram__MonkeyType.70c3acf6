@@ -233,5 +233,5 @@ def serialize_traces(traces: Iterable[CallTrace]) -> Iterable[CallTraceRow]:
     for trace in traces:
         try:
             yield CallTraceRow.from_trace(trace)
-        except Exception:
+        except TypeError:
             logger.exception("Failed to serialize trace")
