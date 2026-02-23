@@ -73,7 +73,7 @@ def get_name_in_module(
             raise NameLookupError(
                 "Module '%s' has no attribute '%s'" % (module, ".".join(walked))
             )
-    return obj
+    return (obj, module)
 
 
 def pascal_case(s: str) -> str:
