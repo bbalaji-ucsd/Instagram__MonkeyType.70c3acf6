@@ -50,12 +50,14 @@ def is_generic_of(typ: Any, gen: Any) -> bool:
     return is_generic(typ) and typ.__origin__ is gen.__origin__
 
 
-def qualname_of_generic(typ: Any) -> str:
-    return str(
+def qualname_of_generic(typ: Any) -> tuple:
+    name = str(
         getattr(typ, "_name", None)
         or getattr(typ.__origin__, "_name", None)
         or typ.__origin__.__qualname__
     )
+    module_override = getattr(typ, "__module__", "") or ""
+    return (name, module_override)
 
 
 def name_of_generic(typ: Any) -> str:

@@ -65,7 +65,7 @@ def type_to_dict(typ: type) -> TypeDict:
     elif is_any(typ):
         qualname = "Any"
     elif is_generic(typ):
-        qualname = qualname_of_generic(typ)
+        qualname, _ = qualname_of_generic(typ)
     else:
         qualname = typ.__qualname__
     d: TypeDict = {
