@@ -71,10 +71,10 @@ def make_typed_dict(*, required_fields=None, optional_fields=None) -> type:
 
 def field_annotations(typed_dict) -> Tuple[Dict[str, type], Dict[str, type]]:
     """Return the required and optional fields in the TypedDict."""
-    return (
-        typed_dict.__annotations__["required_fields"].__annotations__,
-        typed_dict.__annotations__["optional_fields"].__annotations__,
-    )
+    return {
+        "required": typed_dict.__annotations__["required_fields"].__annotations__,
+        "optional": typed_dict.__annotations__["optional_fields"].__annotations__,
+    }
 
 
 def is_anonymous_typed_dict(typ: type) -> bool:
